@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danial Nabil Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's portfolio read by recruiters and supervisors, calm and exact
+   IDEA a set of engineering drawing sheets: each project is a sheet with a title block
+   PICTURE the project index sheet, one-ink line drawings of every build, the FYP drawn largest
+   COLOUR white drawing paper, near-black ink, safety orange for what matters, his chart blue in support
+   TYPE Archivo for titles, IBM Plex Sans for text
+   LAYOUT laptop: name and figures across the top, the index sheet full width beneath; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15181d,#e8ebef);--mut:light-dark(#4d5661,#a9b2bd);--rule:light-dark(#d5d9de,#2c333b);--soft:light-dark(#f3f5f7,#161b21);--acc:light-dark(#d9480f,#ff7a3d);--blu:light-dark(#1f5fbf,#6ea8ff);--paper:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",Arial,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+a{color:var(--blu)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ln{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.th{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round}
+.ac{stroke:var(--acc)}
+.acf{fill:var(--acc);stroke:none}
+.ink{fill:currentColor;stroke:none}
+.tint{fill:color-mix(in srgb,currentColor 7%,transparent)}
+.dash{stroke-dasharray:5 5}
+.nowrap{white-space:nowrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="d-fyp" viewBox="0 0 240 160">
+    <path class="th" d="M22 132H226M22 18V132"/>
+    <path class="th" d="M22 104H226M22 76H226M22 48H226" stroke-dasharray="1 5"/>
+    <path class="ln ac dash" d="M22 70H226"/>
+    <polyline class="ln" points="22,124 32,121 42,125 52,120 62,123 72,119 82,124 92,118 102,121 110,114 118,100 124,64 130,40 136,50 142,62 148,106 156,120 166,123 176,120 186,124 196,121 206,123 224,120"/>
+    <circle class="acf" cx="130" cy="40" r="5"/>
+    <circle class="ln ac" cx="130" cy="40" r="11"/>
+    <path class="ln" d="M44 22 34 40H54Z M44 40V48 M64 28 56 42H72Z M64 42V48 M82 24 73 40H91Z M82 40V48"/>
+  </symbol>
+  <symbol id="d-chili" viewBox="0 0 240 160">
+    <path class="th" d="M8 142H232"/>
+    <rect class="ln tint" x="26" y="98" width="104" height="26" rx="5"/>
+    <circle class="ln" cx="46" cy="128" r="11"/><circle class="ln" cx="110" cy="128" r="11"/>
+    <circle class="ink" cx="46" cy="128" r="3"/><circle class="ink" cx="110" cy="128" r="3"/>
+    <path class="ln" d="M44 98V62"/>
+    <rect class="ln" x="32" y="48" width="26" height="15" rx="3"/><circle class="ln" cx="58" cy="55" r="4"/>
+    <path class="th dash" d="M62 55 186 36M62 55 186 104"/>
+    <path class="ln" d="M100 98 128 52 170 64"/>
+    <circle class="ln" cx="100" cy="96" r="6"/><circle class="ln" cx="128" cy="52" r="5"/><circle class="ln" cx="170" cy="64" r="4"/>
+    <path class="ln ac" d="M170 64 184 72M170 64 185 58"/>
+    <path class="ln" d="M206 142V30M206 60C222 52 228 44 230 36M206 90C190 82 186 74 184 66M206 116C220 110 226 102 228 96"/>
+    <path class="ln" d="M214 58c2 8 1 16-3 22M226 42c2 7 1 13-2 18M196 72c-2 8 0 15 4 20"/>
+    <path class="acf" d="M189 70c3 9 2 18-3 25-2-7-3-16 0-25z"/>
+  </symbol>
+  <symbol id="d-drum" viewBox="0 0 240 160">
+    <path class="th" d="M8 146H232"/>
+    <path class="ln tint" d="M22 22H60L48 44H34Z"/>
+    <path class="ln" d="M40 48H188M40 92H188"/>
+    <ellipse class="ln" cx="40" cy="70" rx="9" ry="22"/>
+    <ellipse class="ln" cx="188" cy="70" rx="9" ry="22"/>
+    <g class="ink">
+      <circle cx="58" cy="60" r="1.6"/><circle cx="70" cy="60" r="1.6"/><circle cx="82" cy="60" r="1.6"/><circle cx="58" cy="72" r="1.6"/><circle cx="70" cy="72" r="1.6"/><circle cx="82" cy="72" r="1.6"/><circle cx="64" cy="83" r="1.6"/><circle cx="76" cy="83" r="1.6"/>
+      <circle cx="96" cy="60" r="2.4"/><circle cx="110" cy="60" r="2.4"/><circle cx="96" cy="73" r="2.4"/><circle cx="110" cy="73" r="2.4"/><circle cx="103" cy="84" r="2.4"/>
+      <circle cx="126" cy="60" r="3.2"/><circle cx="141" cy="60" r="3.2"/><circle cx="126" cy="74" r="3.2"/><circle cx="141" cy="74" r="3.2"/><circle cx="133" cy="85" r="2.6"/>
+      <circle cx="158" cy="60" r="4"/><circle cx="174" cy="60" r="4"/><circle cx="158" cy="76" r="4"/><circle cx="174" cy="76" r="4"/>
+    </g>
+    <path class="th" d="M86 48V92M118 48V92M150 48V92"/>
+    <path class="ln" d="M58 100H86L82 116H62ZM92 100H118L114 116H96ZM124 100H150L146 116H128ZM156 100H184L180 116H160Z"/>
+    <circle class="acf" cx="166" cy="110" r="5"/><circle class="acf" cx="175" cy="108" r="4"/>
+    <path class="ln" d="M52 92 46 146M180 92 186 146M46 128H186"/>
+    <rect class="ln tint" x="200" y="104" width="28" height="22" rx="3"/>
+    <path class="th" d="M197 72 206 104M199 64 220 104"/>
+  </symbol>
+  <symbol id="d-line" viewBox="0 0 240 160">
+    <path d="M10 128C60 128 60 32 120 32S180 128 230 128" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+    <rect class="ln tint" x="14" y="112" width="18" height="18" rx="2"/><rect class="ln tint" x="111" y="10" width="18" height="18" rx="2"/><rect class="ln tint" x="208" y="112" width="18" height="18" rx="2"/>
+    <g transform="rotate(38 78 84)">
+      <rect class="ln" x="56" y="66" width="44" height="38" rx="6" style="fill:var(--bg)"/>
+      <rect class="ink" x="50" y="72" width="6" height="14" rx="2"/><rect class="ink" x="100" y="72" width="6" height="14" rx="2"/>
+      <path class="ln ac" d="M58 104H98" stroke-width="4"/>
+      <circle class="ln" cx="70" cy="58" r="4"/><circle class="ln" cx="86" cy="58" r="4"/>
+      <rect class="ln" x="66" y="76" width="24" height="14" rx="2"/>
+    </g>
+    <path class="th dash" d="M48 44 34 30"/>
+    <rect class="ln" x="20" y="16" width="16" height="16" rx="2"/>
+  </symbol>
+  <symbol id="d-arm" viewBox="0 0 240 160">
+    <path class="th" d="M8 140H232"/>
+    <rect class="ln tint" x="40" y="118" width="56" height="22" rx="3"/>
+    <path class="ln" d="M68 118V100" stroke-width="6"/>
+    <path class="ln" d="M68 98 118 52 178 70" stroke-width="7"/>
+    <circle class="ln" cx="68" cy="98" r="8" style="fill:var(--bg)"/><circle class="ln" cx="118" cy="52" r="7" style="fill:var(--bg)"/><circle class="ln" cx="178" cy="70" r="6" style="fill:var(--bg)"/>
+    <path class="th" d="M60 98H76M68 90V106M110 52H126M118 44V60"/>
+    <path class="ln ac" d="M178 70 196 64M178 70 194 82"/>
+    <path class="th" d="M68 26H118M68 22V32M118 22V32M118 20H178M178 16V28M118 16V24"/>
+    <path class="th" d="M72 26l-5-2v4zM114 26l5-2v4z"/>
+  </symbol>
+  <symbol id="d-car" viewBox="0 0 240 160">
+    <path class="th" d="M8 142H232"/>
+    <path class="ln tint" d="M40 92 120 60 200 92 120 124Z"/>
+    <path class="ln" d="M40 92V108L120 140V124M200 92V108L120 140"/>
+    <path class="th" d="M60 92 120 68 180 92M76 92 120 75 164 92M92 92 120 82 148 92"/>
+    <ellipse class="ln" cx="66" cy="114" rx="9" ry="13"/><ellipse class="ln" cx="174" cy="114" rx="9" ry="13"/>
+    <path class="ln" d="M112 14H128L124 30H116Z"/>
+    <path class="ln ac" d="M120 30V52"/>
+    <circle class="acf" cx="120" cy="56" r="3.5"/>
+  </symbol>
+  <symbol id="d-grip" viewBox="0 0 240 160">
+    <rect class="ln tint" x="94" y="12" width="52" height="28" rx="4"/>
+    <path class="ln" d="M108 40V64M132 40V64M108 64 84 92M132 64 156 92M84 92V138M156 92V138"/>
+    <circle class="ln" cx="108" cy="64" r="5" style="fill:var(--bg)"/><circle class="ln" cx="132" cy="64" r="5" style="fill:var(--bg)"/><circle class="ln" cx="84" cy="92" r="5" style="fill:var(--bg)"/><circle class="ln" cx="156" cy="92" r="5" style="fill:var(--bg)"/>
+    <path class="ln" d="M84 138H98M156 138H142"/>
+    <circle class="acf" cx="120" cy="122" r="18"/>
+    <path class="th dash" d="M60 92H72M168 92H180"/>
+  </symbol>
+  <symbol id="d-proj" viewBox="0 0 240 160">
+    <path class="th" d="M8 140H232"/>
+    <path class="ln tint" d="M22 140 30 120H58L66 140"/>
+    <path class="ln" d="M42 120 70 92" stroke-width="9"/>
+    <path class="th" d="M70 120A28 28 0 0 0 62 100"/>
+    <path class="ln ac dash" d="M74 88C110 30 170 30 206 128"/>
+    <circle class="acf" cx="150" cy="47" r="5"/>
+    <path class="ln" d="M196 140C196 128 216 128 216 140M200 140C200 133 212 133 212 140"/>
+    <path class="ink" d="M205 140h2v-24h-2z"/>
+  </symbol>
+  <symbol id="d-fan" viewBox="0 0 240 160">
+    <circle class="ln" cx="92" cy="80" r="56"/>
+    <circle class="ln tint" cx="92" cy="80" r="9"/>
+    <path class="ln" d="M92 71C86 48 98 32 112 34C114 52 104 64 92 71ZM100 85C122 92 128 110 118 120C102 112 96 98 100 85ZM84 85C68 102 50 102 44 90C56 78 72 78 84 85Z"/>
+    <rect class="ln" x="178" y="24" width="20" height="96" rx="10"/>
+    <circle class="ln" cx="188" cy="128" r="14"/>
+    <circle class="acf" cx="188" cy="128" r="8"/>
+    <rect class="acf" x="185" y="52" width="6" height="74" rx="3"/>
+    <path class="th" d="M198 44h8M198 64h8M198 84h8M198 104h8"/>
+  </symbol>
+  <symbol id="d-dc" viewBox="0 0 240 160">
+    <path class="th" d="M8 146H232"/>
+    <rect class="ln tint" x="24" y="20" width="58" height="126" rx="3"/>
+    <path class="th" d="M30 36H76M30 52H76M30 68H76M30 84H76M30 100H76M30 116H76"/>
+    <circle class="acf" cx="70" cy="44" r="3"/><circle class="ink" cx="70" cy="60" r="2.5"/><circle class="ink" cx="70" cy="76" r="2.5"/><circle class="ink" cx="70" cy="92" r="2.5"/>
+    <path class="ln" d="M124 146 134 64H190L200 146Z"/>
+    <ellipse class="ln" cx="162" cy="64" rx="28" ry="7"/>
+    <path class="ln" d="M150 56C146 44 158 40 154 28M166 56C162 44 174 40 170 28"/>
+    <path class="th" d="M82 120C104 120 104 132 126 132"/>
+  </symbol>
+</svg>
+
+<style>
+.top{position:static;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.top b{font-family:Archivo,sans-serif;font-size:17px;white-space:nowrap}
+.top nav{max-width:100%;display:flex;gap:15px;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+.top nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;font-weight:500}
+.top nav a:hover,.top nav a:focus-visible{color:var(--acc)}
+@media(min-width:900px){.top{position:sticky;top:0}}
+@media(max-width:600px){.top .wrap{flex-direction:column;align-items:flex-start;gap:4px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <b><a href="../index.html" style="color:inherit;text-decoration:none">Danial Nabil</a></b>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#fyp">Final year project</a><a href="#chili">Chili robot</a><a href="#drum">Drum sorter</a><a href="#line">Line follower</a><a href="#pcb">Robot PCB</a><a href="#radbot">Rover</a><a href="#cad">CAD</a><a href="#launcher">Launcher</a><a href="#more">Other builds</a><a href="#rfa">Robotics For All</a><a href="#record">Coursework</a><a href="#dc">Data centre</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.who{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.who img{width:76px;height:76px;border-radius:50%;flex:none}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.hero .lede{font-size:18px;color:var(--mut);max-width:62ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:12px 4px 10px;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:14px;border-right:1px solid var(--rule)}
+.figs div:nth-child(even){padding-left:14px}
+.figs strong{display:block;font-family:Archivo,sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.figs strong em{font-style:normal;color:var(--acc)}
+.figs span{font-size:14px;color:var(--mut);line-height:1.35;display:block;margin-top:3px}
+.sheet{margin-top:clamp(22px,3vw,36px);border:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cell{display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);text-decoration:none;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 16px 12px;min-height:200px;transition:background .2s}
+.cell:hover,.cell:focus-visible{background:var(--soft)}
+.cell:hover svg,.cell:focus-visible svg{transform:translateY(-3px)}
+.cell svg{width:100%;height:auto;max-height:150px;transition:transform .25s}
+.cell.big{grid-column:span 2;grid-row:span 2}
+.cell.big svg{max-height:310px}
+.cell .cap{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:8px}
+.cell .cap b{font-family:Archivo,sans-serif;font-size:16px;letter-spacing:-.01em}
+.cell.big .cap b{font-size:22px}
+.cell .cap span{font-size:13.5px;color:var(--mut);text-align:right}
+.tblock{grid-column:1/-1;display:grid;grid-template-columns:2fr 2fr 1fr 1fr;border-top:2px solid var(--ink)}
+.tblock div{padding:8px 12px;border-right:1px solid var(--rule);font-size:14px}
+.tblock div:last-child{border-right:0}
+.tblock small{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.cell.big{grid-row:auto}.tblock{grid-template-columns:1fr 1fr}.tblock div:nth-child(2){border-right:0}.tblock div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){.cell{min-height:0;padding:10px}.cell .cap{flex-direction:column;gap:0}.cell .cap span{text-align:left}.who img{width:60px;height:60px}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <div class="who">
+          <img src="img/photo.png" alt="Portrait of Muhammad Danial Nabil bin Zahid">
+          <h1>Muhammad Danial Nabil bin Zahid</h1>
+        </div>
+        <p class="lede">Final year Electrical–Mechatronics Engineering student at Universiti Teknologi Malaysia. I work on predictive maintenance, robotics and embedded control: a failure prediction model now running as a live app, an AI-vision harvesting robot, and the mechanical and embedded projects behind them. Graduating Oct 2027; looking for graduate roles in critical facilities, controls and automation in Johor.</p>
+      </div>
+      <div class="figs">
+        <div><strong><em>0.883</em></strong><span>failure-class F1 of my modified Random Forest, up from 0.708</span></div>
+        <div><strong>4 of 4</strong><span>real air-leak failures caught on metro-train compressor data</span></div>
+        <div><strong>~51 s</strong><span>harvest cycle of the Scoville X chili robot</span></div>
+        <div><strong>12 weeks</strong><span>in live data centre operations: BMS, chillers, UPS, gensets</span></div>
+      </div>
+    </div>
+
+    <div class="sheet" role="list">
+      <a class="cell big" href="#fyp" role="listitem"><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-fyp"/></svg><div class="cap"><b>Machine failure prediction</b><span>Final year project, 2026–2027</span></div></a>
+      <a class="cell" href="#chili" role="listitem"><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-chili"/></svg><div class="cap"><b>Chili harvesting robot</b><span>Jun 2026</span></div></a>
+      <a class="cell" href="#drum" role="listitem"><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-drum"/></svg><div class="cap"><b>Rotary drum sorter</b><span>Jan 2026</span></div></a>
+      <a class="cell" href="#line" role="listitem"><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-line"/></svg><div class="cap"><b>Line follower robot</b><span>Jan 2026</span></div></a>
+      <a class="cell" href="#cad" role="listitem"><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-arm"/></svg><div class="cap"><b>CAD and simulation</b><span>SolidWorks</span></div></a>
+      <div class="tblock">
+        <div><small>Drawn by</small>Muhammad Danial Nabil bin Zahid</div>
+        <div><small>Programme</small>BEng (Electrical – Mechatronics), UTM Skudai</div>
+        <div><small>Sheets</small>12 projects</div>
+        <div><small>Revised</small>Dec 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{border-top:2px solid var(--ink)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:22px}
+.shead .ctx{font-size:15px;color:var(--mut);margin:10px 0 0}
+.shead svg{width:170px;height:auto}
+.lead{font-size:18px;max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--ink);margin:18px 0 26px}
+.kf div{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}
+.kf strong{display:block;font-family:Archivo,sans-serif;font-size:26px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.kf span{font-size:14px;color:var(--mut);line-height:1.35;display:block}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:8px 0 28px;counter-reset:st}
+.route div{position:relative;padding:34px 14px 4px 0;border-top:3px solid var(--ink);font-size:14.5px;line-height:1.45}
+.route div::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.route div:last-child::before{background:var(--acc);border-color:var(--acc)}
+.route b{display:block;font-family:Archivo,sans-serif;font-size:16px;margin-bottom:3px}
+.paper{background:var(--paper);border:1px solid var(--rule);padding:10px;margin:0 0 8px}
+figure{margin:0 0 24px}
+figcaption{font-size:14px;color:var(--mut);line-height:1.45}
+ul.tidy{margin:0 0 14px;padding-left:18px}
+ul.tidy li{margin-bottom:6px}
+ul.tidy li::marker{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0 8px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-weight:600;font-size:14px;color:var(--mut);border-bottom:1.5px solid var(--ink)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.win td{font-weight:600;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.note{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:10px 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.spec{margin-top:6px}
+.spec td{white-space:normal;text-align:left}
+.spec td:first-child{color:var(--mut);width:42%}
+.draw{border:1px solid var(--rule);padding:12px;margin-bottom:18px}
+.draw svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
+@media(max-width:600px){.shead{grid-template-columns:minmax(0,1fr)}.shead svg{width:130px}.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lead{font-size:17px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band sec" id="fyp">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Final year project: a modified Random Forest that predicts machine failure with very few false alarms</h2>
+        <p class="ctx">Machine Failure Prediction Using a Modified Random Forest for Automated Predictive Maintenance. Supervisor Dr Nurul Aqilla Khamis, Faculty of Electrical Engineering, UTM. Session 2026/2027.</p>
+      </div>
+      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-fyp"/></svg>
+    </div>
+
+    <p class="lead">Machine failures are rare in the data, so a model that always answers “no failure” looks 96.6 % accurate on the AI4I 2020 benchmark while catching nothing. I built a leakage-free pipeline, changed a Random Forest in three ways, tested it over 20 random splits against a decision tree and gradient boosting, checked what carries over to a real machine, and deployed it as a monitoring app with alerts and work orders.</p>
+
+    <div class="links">
+      <a class="btn pri" href="https://fyp-machine-failure-prediction.streamlit.app">Open the live app</a>
+      <a class="btn" href="https://github.com/muhammaddanialnabil/fyp-machine-failure-prediction">Code on GitHub</a>
+    </div>
+
+    <div class="kf">
+      <div><strong>0.883 ± 0.035</strong><span>failure-class F1 over 20 splits (standard RF 0.708)</span></div>
+      <div><strong>0.960</strong><span>precision: 48 false alarms in 40,000 test records</span></div>
+      <div><strong>p &lt; 0.001</strong><span>against the standard RF, corrected for overlapping splits</span></div>
+      <div><strong>4 of 4</strong><span>real compressor failures caught, 0.52 false alarms a week</span></div>
+      <div><strong>10.7 ms</strong><span>median time per record in the deployed app</span></div>
+    </div>
+
+    <h3>How it was built, in order</h3>
+    <div class="route">
+      <div><b>Data</b>AI4I 2020: 10,000 milling records, 339 failures (3.39 %).</div>
+      <div><b>Cleaning</b>10 quality checks, no record removed; IDs and failure-mode flags never used as inputs.</div>
+      <div><b>Features</b>Mechanical power P = τ·2πn/60, temperature difference ΔT = Tp − Ta, tool strain = wear × torque.</div>
+      <div><b>Tuning</b>Grid search, 5-fold stratified cross-validation, scored by PR-AUC.</div>
+      <div><b>Threshold</b>Chosen on separate validation data to maximise F1 (0.543 on the main split), not the default 0.5.</div>
+      <div><b>Deployment</b>Streamlit app with NORMAL, WARNING and CRITICAL alerts; 13 automated tests.</div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3 style="margin-bottom:10px">The engineered inputs gave the biggest gain</h3>
+        <figure>
+          <div class="paper"><img src="img/fyp-rf-steps.png" alt="Bar chart: F1 rises from 0.688 for a standard Random Forest to 0.868 with feature engineering, 0.876 with tuning and 0.880 with the tuned threshold; class weights, SMOTE and k-means hybrids score lower."></div>
+          <figcaption>Adding one change at a time over 5 splits. SMOTE, class weights and a k-means hybrid were tested as alternatives and did not beat it.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px">Far better than a standard Random Forest, level with the other tuned models</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Model (20 splits)</th><th>F1</th><th>Precision</th><th>Recall</th><th>PR-AUC</th></tr></thead>
+            <tbody>
+              <tr><td>Standard RF</td><td>0.708</td><td>0.877</td><td>0.596</td><td>0.784</td></tr>
+              <tr><td>Gradient boosting, tuned</td><td>0.862</td><td>0.920</td><td>0.815</td><td>0.900</td></tr>
+              <tr><td>Decision tree, tuned</td><td>0.871</td><td>0.954</td><td>0.805</td><td>0.892</td></tr>
+              <tr class="win"><td>Modified RF</td><td>0.883</td><td>0.960</td><td>0.821</td><td>0.914</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Pooled over all 20 test sets, it caught 1,116 of 1,360 failures with 48 false alarms; gradient boosting raised 101. On F1 the tuned models are too close to call (p = 0.36 against the tree, 0.32 against boosting).</p>
+        <figure>
+          <div class="paper"><img src="img/fyp-importance.png" alt="Permutation importance: rotational speed first, then temperature difference, tool strain and mechanical power; raw torque and temperatures contribute little."></div>
+          <figcaption>Temperature difference, tool strain and power rank second to fourth, after rotational speed. They match the physical rules that cause heat, power and overstrain failures.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:10px">
+      <div>
+        <h3 style="margin-bottom:10px">On a real machine, tuning and the threshold carried over</h3>
+        <p>MetroPT-3 records a metro train's air compressor in Porto: 1,516,948 readings every 10 s from February to September 2020, with four reported air-leak failures. I grouped the readings into 25,256 ten-minute windows and tested each failure with a model trained on the other three, leaving a one-day gap so no failure leaked into training.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Model</th><th>Failures caught</th><th>False alarms / week</th><th>Window F1</th></tr></thead>
+            <tbody>
+              <tr><td>Standard RF</td><td>3 of 4</td><td>0.27</td><td>0.210</td></tr>
+              <tr class="win"><td>Tuned RF, raw inputs</td><td>4 of 4</td><td>0.52</td><td>0.328</td></tr>
+              <tr><td>Modified RF</td><td>3 of 4</td><td>1.75</td><td>0.201</td></tr>
+              <tr><td>HistGB + features</td><td>4 of 4</td><td>4.30</td><td>0.032</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The tuned model warned 34 h and 3 h before the train's own low-pressure alarm in the two failures where that alarm fired. The engineered inputs did not carry over: a real leak follows no exact rule, so features have to be designed per machine.</p>
+      </div>
+      <figure>
+        <div class="paper"><img src="img/fyp-metropt-timeline.png" alt="Four timelines of failure probability around each reported air-leak failure, with thresholds and the train's low-pressure alarms marked."></div>
+        <figcaption>Failure probability around each of the four reported failures. Shaded bands are the operator's failure reports; triangles are the train's own low-pressure alarm, which the model never sees.</figcaption>
+      </figure>
+    </div>
+
+    <div class="two" style="margin-top:10px">
+      <figure>
+        <div class="paper"><img src="img/fyp-app-live.png" alt="Screenshot of the Streamlit app: live monitor tab after 2,000 records, 1932 normal, 8 warning, 60 critical, with a probability trace and alert feed."></div>
+        <figcaption>The live monitor replaying 2,000 held-out records: 60 CRITICAL and 8 WARNING alerts, 58 of the CRITICAL alerts real failures.</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin-bottom:10px">Deployed as a monitoring app a maintenance team could use</h3>
+        <ul class="tidy">
+          <li>Each incoming record is validated, the three features are computed, and the failure probability maps to an alert: NORMAL below half the threshold, WARNING up to the threshold, CRITICAL above it. A CRITICAL alert opens a simulated work order.</li>
+          <li>Seven views: live monitor, check one machine, batch prediction, maintenance log, model performance, real-machine validation and about.</li>
+          <li>The app matched the offline model on all 2,000 replayed records with zero probability difference, at a median 10.7 ms per record on a laptop.</li>
+          <li>Thirteen automated tests guard the leakage check, the features, the split sizes and the saved model. Training reruns from one script in 42 s.</li>
+        </ul>
+        <h3 style="margin:18px 0 8px">What it cannot do yet</h3>
+        <ul class="tidy">
+          <li>Tool-wear failures are almost invisible in the inputs (1 of 46 caught), which caps recall at about 0.85–0.90.</li>
+          <li>AI4I 2020 is synthetic and MetroPT-3 has only four failures of one type, so real-machine results vary a lot between failures.</li>
+        </ul>
+        <p style="font-size:15px;color:var(--mut)">Stack: Python 3.10, pandas, scikit-learn, Streamlit Community Cloud, Git and GitHub. Written up in a 151-page FYP report and a journal manuscript drafted for ELEKTRIKA (UTM).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="chili">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Scoville X: a chili harvesting robot that sees ripeness and cuts on command</h2>
+        <p class="ctx">SKEE 3733 Integrated Design Project, Smart Agriculture theme, team of four. Mar – Jun 2026.</p>
+      </div>
+      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-chili"/></svg>
+    </div>
+    <div class="two">
+      <div>
+        <p class="lead">A mobile base carries a 4-DOF robotic arm with a motorised pruning cutter. A camera on a Jetson Nano runs YOLO to tell ripe from unripe chilies and streams the view to a monitoring webpage, while an operator drives and harvests from a controller webpage.</p>
+        <div class="kf" style="margin-top:6px">
+          <div><strong>~15 FPS</strong><span>YOLO detection on the Jetson Nano</span></div>
+          <div><strong>~51 s</strong><span>harvest cycle with a human in the loop</span></div>
+          <div><strong>4-DOF</strong><span>arm with a motorised pruning cutter</span></div>
+        </div>
+        <ul class="tidy">
+          <li><b>Control:</b> programmed an ESP32 to receive Wi-Fi commands from the controller webpage and drive the wheels, the arm and the pruner.</li>
+          <li><b>Safety first:</b> a separate servo supply with a common ground, servo angle limits, and hold-to-run control that cuts motor power the moment the button is released.</li>
+          <li><b>What I learned:</b> green unripe chilies are hard to separate from leaves of the same colour. The next step is a larger, cleaner dataset rather than a bigger model.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="draw">
+          <svg viewBox="0 0 520 300" role="img" aria-label="System diagram of the chili robot">
+            <g font-family="IBM Plex Sans, Arial" font-size="14" fill="currentColor">
+              <rect class="ln tint" x="10" y="20" width="150" height="56" rx="4"/><text x="24" y="44" font-weight="600">Camera + Jetson Nano</text><text x="24" y="64">YOLO, about 15 FPS</text>
+              <rect class="ln" x="10" y="130" width="150" height="56" rx="4"/><text x="24" y="154" font-weight="600">Monitoring page</text><text x="24" y="174">live video stream</text>
+              <rect class="ln" x="190" y="130" width="140" height="56" rx="4"/><text x="204" y="154" font-weight="600">Controller page</text><text x="204" y="174">operator commands</text>
+              <rect class="ln" x="360" y="130" width="150" height="56" rx="4" style="stroke:var(--acc)"/><text x="374" y="154" font-weight="600">ESP32</text><text x="374" y="174">Wi-Fi receiver</text>
+              <rect class="ln tint" x="360" y="232" width="150" height="56" rx="4"/><text x="374" y="256" font-weight="600">Wheels, arm, pruner</text><text x="374" y="276">motors and servos</text>
+              <rect class="ln" x="190" y="232" width="140" height="56" rx="4"/><text x="204" y="256" font-weight="600">Servo supply</text><text x="204" y="276">separate, common GND</text>
+              <text x="93" y="108">streams</text><text x="344" y="124" text-anchor="middle">Wi-Fi</text><text x="443" y="214">PWM</text>
+            </g>
+            <path class="th" d="M85 76V128M330 158H358M435 186V230M330 260H358"/>
+            <path class="ink" d="M85 128l-5-9h10zM358 158l-9-5v10zM435 230l-5-9h10zM358 260l-9-5v10z"/>
+          </svg>
+        </div>
+        <p style="font-size:15px;color:var(--mut)">Stack: YOLO object detection, NVIDIA Jetson Nano, Flask video streaming, ESP32, servo and DC motor control by PWM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:18px 0 8px}
+.gal figure{margin:0}
+.gal img{width:100%;height:230px;object-fit:cover;border:1px solid var(--rule);background:#fff}
+.gal img.fit{object-fit:contain;padding:6px}
+.gal figcaption{margin-top:6px;font-size:13.5px}
+.gal.tall img{height:300px}
+.wide img{height:auto;max-height:520px;object-fit:contain}
+.src{font-size:13.5px;color:var(--mut);margin-top:8px}
+.rec td{white-space:normal;text-align:left;vertical-align:top}
+.rec td:first-child{white-space:nowrap;font-weight:600}
+.rec td:nth-child(2){width:32%}
+</style>
+<section class="band sec" id="drum">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Rotary drum sorter: a 1–2 ton/h produce grader designed, drawn and checked for failure</h2>
+        <p class="ctx">SKEM 3143 Mechanical System Design, team of five (group S1G5). Product design specification, engineering drawings, static and fatigue failure analysis, and a project poster. Oct 2025 – Jan 2026.</p>
+      </div>
+      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-drum"/></svg>
+    </div>
+    <div class="two">
+      <div>
+        <p class="lead">Farms harvest onions, potatoes, beetroots and oranges in mixed sizes, and sorting them by hand is slow, tiring and inconsistent. We designed a modular perforated drum that grades produce into four sizes as it turns, for medium-scale Malaysian farms and packing facilities, at an estimated build cost of about RM10,000.</p>
+        <ul class="tidy">
+          <li><b>Specification:</b> benchmarked four commercial drums (0.5–3 ton/h, 0.25–3.5 kW) to set capacity, then wrote the full PDS: four screens with 20, 40, 60 and 80 mm apertures, variable speed, 10–40 °C and up to 90 % humidity, ISO 12100 safety (emergency stops, guards, presence and over-speed sensors).</li>
+          <li><b>Sizing:</b> start-up power for a Ø1000 × 3500 mm SUS304 drum reaching 40 rpm in 10 s is only about 29 W; handling 2 ton/h of produce needs about 1.5 kW. With losses we chose a 2 kW AC induction motor driving the drum through a chain and sprockets.</li>
+          <li><b>Concept and drawings:</b> four concepts from brainstorming and SCAMPER, scored with a weighted decision matrix and stakeholder analysis; the winning modular drum was drawn part by part in SolidWorks (frame, end pieces, bolt-on screens, drum modules, C-channel framework) with a full drawing set.</li>
+          <li><b>Failure analysis:</b> von Mises, S-N fatigue and modified Goodman by hand, then SolidWorks Simulation. Peak drum stress 0.41 MPa against a 205 MPa yield strength; AISI 1045 support shafts at 34.90 MPa von Mises with infinite fatigue life; frame displacement about 3 µm, so the drum stays aligned.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="paper"><img src="img/p/drum-assembly-motion.jpg" alt="SolidWorks assembly of the rotary drum sorter on its frame, with arrows showing drum rotation and screen modules being fitted"></div>
+        <p class="src">SolidWorks assembly from the group's design synthesis report.</p>
+        <table class="spec">
+          <tbody>
+            <tr><td>Capacity</td><td>1–2 ton/h</td></tr>
+            <tr><td>Screens</td><td>20, 40, 60 and 80 mm apertures</td></tr>
+            <tr><td>Drum</td><td>Ø1000 × 3500 mm, 1.5 mm SUS304, modular</td></tr>
+            <tr><td>Drive</td><td>2 kW AC induction motor, gearbox and chain, up to 40 rpm</td></tr>
+            <tr><td>Safety</td><td>ISO 12100: e-stops, guards, presence and speed sensors</td></tr>
+            <tr><td>Cost estimate</td><td>about RM10,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="gal">
+      <figure><img class="fit" src="img/p/drum-module.jpg" alt="One drum module with bolt-on perforated screens"><figcaption>One modular drum section with bolt-on screens</figcaption></figure>
+      <figure><img class="fit" src="img/p/drum-chain-drive.jpg" alt="Roller chain for the drum drive"><figcaption>Chain drive from the motor gearbox</figcaption></figure>
+      <figure><img class="fit" src="img/p/drum-fea-stress.jpg" alt="FEA von Mises stress plot of the drum"><figcaption>FEA: von Mises stress in the drum shell</figcaption></figure>
+      <figure><img class="fit" src="img/p/drum-frame-fea.jpg" alt="FEA displacement plot of the frame under load"><figcaption>FEA: frame displacement under full load</figcaption></figure>
+      <figure><img class="fit" src="img/p/drum-drawing-module.jpg" alt="Engineering drawing sheet of the drum module"><figcaption>Engineering drawing: drum module</figcaption></figure>
+      <figure><img class="fit" src="img/p/drum-poster.jpg" alt="Group poster titled Size Based Agricultural Sorting"><figcaption>Project poster, Jan 2026</figcaption></figure>
+    </div>
+    <figure class="wide"><div class="paper"><img src="img/p/drum-screens.jpg" alt="Four perforated screens with increasing hole sizes"></div><figcaption>The four screen stages, smallest aperture first, so small produce drops out early and the largest leaves at the end.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band sec" id="line">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Line following robot: an STM32 car that carries parts between stations and clears its own path</h2>
+        <p class="ctx">SKEE 3223 Microprocessor, Section 13, pair project with Iman Zakwan bin Zaidi. Oct 2025 – Jan 2026.</p>
+      </div>
+      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-line"/></svg>
+    </div>
+    <div class="two">
+      <div>
+        <p class="lead">A robot smaller than 15 × 15 cm that follows a line between incoming, assembly and outgoing stations, like a materials carrier on an assembly line, and counts its own laps.</p>
+        <ul class="tidy">
+          <li>Programmed an STM32F446 (ARM Cortex-M4 at 16 MHz) in register-level C in Keil: GPIO set-up, SysTick delays, software PWM for the drive motors and pulse timing for the servo.</li>
+          <li>Calibrated the IR line sensors at every start-up, mapping raw ADC readings (0–1023) onto a 0–9 scale so the robot adapts to the floor and lighting.</li>
+          <li>An ultrasonic sensor watches 30 cm ahead; when something blocks the path, an SG90 servo sweeps through 0°, 90° and 180° to clear it, then the robot resumes.</li>
+          <li>A 7-segment display shows line position, calibration values, lap count and obstacle status live, which made tuning on the track much faster.</li>
+        </ul>
+      </div>
+      <div class="paper"><img src="img/p/line-cad.jpg" alt="SolidWorks model of the line following robot with wheels, servo and sensors"></div>
+    </div>
+    <div class="gal">
+      <figure><img class="fit" src="img/p/line-wiring.jpg" alt="Hand-drawn wiring diagram of the microcontroller, sensors, motors and servo"><figcaption>Wiring: IR sensors, ultrasonic, motors and servo to the STM32</figcaption></figure>
+      <figure><img class="fit" src="img/p/line-flowchart.jpg" alt="Program flowchart: start, calibrate, follow line, check obstacle, clear, count laps"><figcaption>Program flow: calibrate, follow, detect, clear, count</figcaption></figure>
+      <figure><img class="fit" src="img/p/line-track.jpg" alt="Track layout with incoming, assembly and outgoing workstations"><figcaption>Track with the three workstations</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="pcb">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Robot base PCB: a controller board designed from datasheets to zero rule violations</h2>
+        <p class="ctx">SKEM 4223 Embedded Systems, PCB lead for the group. Altium Designer. Oct 2026 – present.</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="lead">A 90 × 90 mm two-layer, through-hole board that turns a small robot car into a self-contained system: an Arduino Uno compatible core, a motor driver, a display and headers for every sensor.</p>
+        <ul class="tidy">
+          <li><b>Circuit:</b> ATmega328P-PU with a 16 MHz crystal, L293D motor driver, SN74LS14 Schmitt trigger, LM1117T-5.0 regulator and a LEDS5612 7-segment display. A slide switch and a 1N5822 diode protect against reversed battery polarity.</li>
+          <li><b>Method:</b> four schematic sheets (power, MCU, motor, IO) joined by net labels; every symbol and footprint drawn by hand from the datasheet pin tables and mechanical drawings, with all main ICs in DIP sockets so a failed chip can be swapped.</li>
+          <li><b>Checks:</b> ERC with real pin types, 0 errors and 0 warnings; DRC with every rule on, 0 violations, 0.3 mm clearance, copper 0.41 mm from the board edge and a ground pour on both layers.</li>
+        </ul>
+      </div>
+      <div class="gal" style="margin-top:0">
+        <figure><img class="fit" src="img/p/pcb-layout.jpg" alt="Two-layer PCB layout in Altium with red top copper and blue bottom traces"><figcaption>Routed two-layer layout</figcaption></figure>
+        <figure><img class="fit" src="img/p/pcb-3d.jpg" alt="3D render of the finished green robot base board"><figcaption>3D view of the board</figcaption></figure>
+      </div>
+    </div>
+    <figure class="wide" style="margin-top:18px"><img src="img/p/pcb-boards.jpg" alt="Two printed black circuit boards side by side: the labelled front, marked SKEM4223 Robot Base, Muhammad Danial Nabil, and the back" style="width:100%;max-height:none;border:1px solid var(--rule)"><figcaption style="margin-top:6px">The printed boards, front and back, before any parts are soldered on</figcaption></figure>
+  </div>
+</section>
+
+<section class="band sec" id="radbot">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Radiation-detection rover: a low-cost robot that finds marked hazard zones on a farm grid</h2>
+        <p class="ctx">SKEE 3223 Microprocessor, Section 12, team of four. Report, slides, simulation and test video. Oct 2024 – Jan 2025.</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="lead">A rover that drives along a farmland grid, spots red reflective markers standing in for radiation hotspots, and reports how many it found and where on two 7-segment displays.</p>
+        <ul class="tidy">
+          <li>Built around an STM32 Blue Pill with reflective colour and IR sensors, two DC motors on an L298N driver, dual 7-segment displays and start/stop push buttons, on a cardboard chassis for a total parts cost of RM67.52.</li>
+          <li>The colour sensors detected the markers with 92 % accuracy under normal indoor lighting after calibration over repeated trials.</li>
+          <li>Honest result: motor control dropped out at times and needed a manual restart, and sensor readings had to be re-synchronised with motor commands. We listed motor reliability, calibration and wireless reporting as the next improvements.</li>
+        </ul>
+        <div class="paper" style="max-width:420px"><img src="img/p/radbot-bom.jpg" alt="Bill of materials table totalling RM 67.52"></div>
+      </div>
+      <div class="gal tall" style="margin-top:0">
+        <figure><img src="img/p/radbot-side.jpg" alt="Photo of the pink cardboard rover with wheels and sensors"><figcaption>The built rover</figcaption></figure>
+        <figure><img src="img/p/radbot-top.jpg" alt="Photo of the rover with its 7-segment display on a breadboard"><figcaption>Display and wiring on top</figcaption></figure>
+        <figure><img class="fit" src="img/p/radbot-cad.jpg" alt="CAD model of the rover with a hinged lid"><figcaption>CAD model before building</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.card{padding:16px 18px 6px 0;border-bottom:1px solid var(--rule)}
+.card+.card{padding-left:18px;border-left:1px solid var(--rule)}
+.card svg{width:100%;max-width:260px;height:auto;margin-bottom:10px}
+.card h3{margin-bottom:6px}
+.card .ctx{font-size:14px;color:var(--mut);margin-bottom:8px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.card+.card{padding-left:0;border-left:0}}
+</style>
+<section class="band sec" id="cad">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>CAD and simulation: three SolidWorks builds, from stress checks to a 3D printed prototype</h2>
+        <p class="ctx">SKEM 1503 Computer Aided Engineering Design (2023/2024 Sem 2: weekly SolidWorks part exercises, a timed CAD test, and an individual robot arm assignment with assembly, report and video) and Mechanical System Design.</p>
+      </div>
+      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-arm"/></svg>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-arm"/></svg>
+        <h3>Robot arm assembly and simulation</h3>
+        <p class="ctx">Individual assignment, SKEM 1503</p>
+        <p>Modelled a robot arm as a full SolidWorks assembly, simulated its motion and structure for stress and displacement, and tuned design parameters to make it stiffer. Submitted with a report and a demonstration video.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-car"/></svg>
+        <h3>Mobile robot car, 3D printed</h3>
+        <p class="ctx">Computer Aided Engineering Design</p>
+        <p>Drew the chassis in SolidWorks, printed a working prototype on a MakerBot 3D printer, and prepared a 2D drawing set for manufacture and assembly, checking dimensions and fit.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-grip"/></svg>
+        <h3>Robot gripper arm</h3>
+        <p class="ctx">Mechanical System Design</p>
+        <p>Modelled a multi-joint gripper focused on linkage motion and workspace, and analysed its mechanical constraints so it grips steadily and actuates smoothly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="launcher">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Projectile launcher: theory that hit the target, and second runner-up</h2>
+        <p class="ctx">SKEM 1113 Engineering Mechanics, Section 04 Group 5, team of four. Competition at the UTM Centre for Student Innovation and Technology Entrepreneurship, Jun 2024; report submitted 6 Jul 2024.</p>
+      </div>
+      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-proj"/></svg>
+    </div>
+    <div class="two">
+      <div>
+        <p class="lead">The brief: launch a table tennis ball 3 to 5 m with an adjustable angle. We built a plywood launcher where latex rubber strings store the energy and torque hinges hold the launch angle, designed it in SolidWorks first, and placed second runner-up in the inter-programme tournament.</p>
+        <ul class="tidy">
+          <li><b>Calibration:</b> a 4 m test shot at 45° in 0.79 s gave a launch speed of 7.16 m/s; from that we worked out the angle for any target, about 60° for the 4.4 m competition distance.</li>
+          <li><b>Range table:</b> we tabulated the predicted range for every 5° from 25° to 60° so the angle could be set quickly during the challenge.</li>
+          <li><b>What we learned:</b> results drifted with who released the ball, air drag on a light ball at steep angles and friction on the launch rail, so the report proposes a fixed release mechanism and a more controlled test setup.</li>
+        </ul>
+      </div>
+      <div class="paper"><img src="img/p/launcher-cad-labeled.jpg" alt="SolidWorks model of the launcher with labelled ball holder, PVC pipe, hooks, torque hinge, plywood platform and feet, latex rubber string and door mat"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="more">
+  <div class="wrap">
+    <h2 style="margin-bottom:20px">Smaller builds and research writing</h2>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-fan"/></svg>
+        <h3>Automatic temperature-controlled fan</h3>
+        <p class="ctx">C Programming</p>
+        <p>Programmed an ESP32 in C to read a temperature sensor and switch a fan on when the temperature passes a set threshold: the simplest closed loop, built from scratch.</p>
+      </div>
+      <div class="card">
+        <h3>Systematic literature review: drones, IoT and machine learning for mangrove restoration</h3>
+        <p class="ctx">SKEE 4813 case study, Nov 2026</p>
+        <p>Searched the literature on UAV-based machine learning for mangrove monitoring and found two gaps: studies mostly use single-date imagery, and drone analysis is rarely linked to in-field sensing. Proposed a study that fuses multi-temporal UAV data with IoT measurements of water level, salinity and temperature to explain why some restoration plots succeed.</p>
+      </div>
+      <div class="card">
+        <h3>Final year project write-up and paper</h3>
+        <p class="ctx">FYP1 and FYP2, 2026/2027</p>
+        <p>A 151-page FYP2 report in the FKE template with full source code in the appendix, a four-part walkthrough video, a block diagram of the whole pipeline, and a journal manuscript drafted for ELEKTRIKA with my supervisor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="rfa">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Robotics For All: teaching secondary school students to build and code robots</h2>
+        <p class="ctx">Facilitator, Robotics For All, Faculty of Electrical Engineering UTM. SMK Taman Molek, Johor Bahru, Apr 2025.</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="lead">Robotics For All is the faculty's outreach programme that takes school students from robot assembly to programming. As a facilitator I guided secondary school students as they assembled and programmed the programme's robot kit, with its IR and ultrasonic sensors, through to running their robots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="record">
+  <div class="wrap">
+    <h2 style="margin-bottom:8px">Every semester's coursework, from my eLearning submissions</h2>
+    <p class="ctx" style="font-size:15px;color:var(--mut);margin:0 0 16px">Projects, reports and design work I submitted, semester by semester. Exercises, quizzes and tests are left out.</p>
+    <div class="scroll">
+      <table class="rec">
+        <thead><tr><th>Semester</th><th>Course</th><th>What I submitted</th></tr></thead>
+        <tbody>
+          <tr><td>2023/2024-1</td><td>SKEE 1233 Digital Electronic Systems</td><td>Two Intel Quartus design projects with reports and demo video; flip-flop counter assignment; analogue versus digital video assignment</td></tr>
+          <tr><td></td><td>SKEE 1012 Introduction to Electrical Engineering</td><td>“Resilience Grid” project management report and presentation video; mechatronics pathway group report; industrial talk and industrial visit reflective reports</td></tr>
+          <tr><td></td><td>SKEE 1013 Electrical Circuit Analysis</td><td>Tinkercad and LTspice circuit simulation assignments</td></tr>
+          <tr><td>2023/2024-2</td><td>SKEM 1503 Computer Aided Engineering Design</td><td>SolidWorks part exercises, timed CAD test, robot arm assembly with report and video</td></tr>
+          <tr><td></td><td>SKEM 1113 Engineering Mechanics</td><td>Projectile launcher group project and report (second runner-up)</td></tr>
+          <tr><td></td><td>SKEE 1073 Electronic Devices and Circuits</td><td>Diode assignment with report and video; group report on assignment 2</td></tr>
+          <tr><td>2024/2025-1</td><td>SKEE 3223 Microprocessor</td><td>Individual simulation assignment with video; radiation-detection rover group report, slides and test video</td></tr>
+          <tr><td></td><td>SKEE 2133 Electronic Instrumentation and Measurement</td><td>Problem-based lab reports PBL1 (with video) and PBL2</td></tr>
+          <tr><td>2025/2026-1</td><td>SKEM 3143 Mechanical System Design</td><td>Rotary drum sorter: PDS, engineering drawings, static and fatigue failure analysis, poster</td></tr>
+          <tr><td></td><td>SKEE 3223 Microprocessor</td><td>Line following and obstacle avoidance robot (STM32)</td></tr>
+          <tr><td></td><td>SKEE 3133 System Modelling and Analysis</td><td>Group progress report, “Supreme System”</td></tr>
+          <tr><td></td><td>SKEE 3533 Communication Principles</td><td>Group assignment and frequency modulation exercises</td></tr>
+          <tr><td>2025/2026-2</td><td>SKEE 3733 Integrated Design Project</td><td>Scoville X chili harvesting robot, Smart Agriculture theme</td></tr>
+          <tr><td></td><td>SKEE 3143 Control System Design</td><td>Root locus, PID controller, frequency-response gain adjustment and lag compensator assignments; MATLAB case study video</td></tr>
+          <tr><td></td><td>SKEL 3233 Digital Signal Processing; SECV 2113 Human Computer Interaction</td><td>DSP individual notes; HCI mini assignment and alternative assessment</td></tr>
+          <tr><td>2025/2026-3</td><td>Industrial training</td><td>12-week internship, YTL Data Centre</td></tr>
+          <tr><td>2026/2027-1</td><td>Final Year Project; SKEE 4813 Research Methodology</td><td>Machine failure prediction FYP, FYP logbook, systematic literature review</td></tr>
+          <tr><td></td><td>SKEM 4223 Embedded Systems</td><td>Robot base PCB: Altium CAD files and design report</td></tr>
+          <tr><td></td><td>SKEM 3123 Hydraulic and Pneumatic Systems; SKEM 4333 Mechatronics System Design</td><td>Tutorial assignments and homework</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">2023/2024 Semester 3 and 2024/2025 Semester 2 are not covered here.</p>
+  </div>
+</section>
+
+<section class="band sec" id="dc">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Twelve weeks inside a live data centre, where predictive maintenance matters</h2>
+        <p class="ctx">Intern, Data Centre Operations Support, YTL Data Centre. 20 Jul – 9 Oct 2026.</p>
+      </div>
+      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#d-dc"/></svg>
+    </div>
+    <div class="two">
+      <ul class="tidy">
+        <li>Monitored the BMS for data hall temperature and humidity, genset running status, MELEC and UPS condition, and fan wall alarms, giving priority to critical and latching alarms.</li>
+        <li>On several occasions prepared the 5 pm weekday mechanical report for the chiller plant: checked water flow and pressure for the chiller plant, OLCT and CLCT, reviewed the past 48 hours of readings and reported any abnormality.</li>
+      </ul>
+      <ul class="tidy">
+        <li>Carried out occasional inspections of the fire control centre for fire alarms.</li>
+        <li>Kept a daily logbook for all 12 weeks and compiled weekly reports for supervisors.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.sk div{padding:14px 18px 12px 0;border-bottom:1px solid var(--rule)}
+.sk b{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:4px}
+.sk p{font-size:15px;margin:0;color:var(--mut)}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="skills">
+  <div class="wrap">
+    <h2 style="margin-bottom:20px">Skills, and where each one was used</h2>
+    <div class="sk">
+      <div><b>Data and machine learning</b><p>Python, pandas, scikit-learn, XGBoost, Streamlit, Git and GitHub; imbalanced classification, feature engineering, cross-validation, threshold tuning, statistical testing. Used in the final year project.</p></div>
+      <div><b>Embedded systems and PCB</b><p>C, C++, assembly in Keil, ESP32, STM32 (Cortex-M4 and Blue Pill), ATmega328P, Jetson Nano; Altium Designer; MATLAB; Intel Quartus Prime for FPGA. Used in the chili robot, line follower, rover and robot base PCB.</p></div>
+      <div><b>AI and vision</b><p>YOLO object detection and Flask live video streaming. Used in the chili robot.</p></div>
+      <div><b>Controls and instrumentation</b><p>Control systems, sensors and actuators, DC motor and servo control by PWM, power supply troubleshooting.</p></div>
+      <div><b>CAD and simulation</b><p>SolidWorks part, assembly, FEA and motion simulation; MakerBot 3D printing; 2D manufacturing drawings. Used in the drum sorter and CAD projects.</p></div>
+      <div><b>Data centre systems</b><p>BMS and alarm monitoring and reporting, UPS, gensets, chiller plant, HVAC and fan wall checks, logbooks and weekly reports.</p></div>
+    </div>
+    <p style="margin-top:18px;font-size:15px;color:var(--mut)">Education: BEng (Electrical – Mechatronics) with Honours, UTM, Oct 2023 – Oct 2027, CGPA 3.23. Foundation in Engineering and Technology, Kolej MARA Kuala Nerang, CGPA 4.00. Languages: Malay, English, conversational Korean and Arabic.</p>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--ink);color:var(--bg)}
+.foot a{color:var(--bg)}
+.foot .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.foot p{margin:0 0 6px;font-size:16px}
+.foot .big{font-family:Archivo,sans-serif;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+@media(max-width:900px){.foot .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot" id="contact">
+  <div class="wrap grid">
+    <div>
+      <p class="big">Available for graduate roles in Johor from July 2027, with own transport and ready for shift work.</p>
+      <p>Critical facilities and data centres, controls and automation, predictive maintenance.</p>
+    </div>
+    <div>
+      <p>Email: nabilzahid13@gmail.com</p>
+      <p><a href="https://linkedin.com/in/muhammaddanialnabil-bin-zahid-4b3889155">LinkedIn profile</a></p>
+      <p><a href="https://github.com/muhammaddanialnabil">GitHub: muhammaddanialnabil</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

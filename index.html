@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danial Nabil</title>
+<meta name="claude:search" content="A personal website for a mechatronics engineering student who also delivers food by motorbike. It tells a life story as a road with dated stops, then shows engineering projects with pictures, skills and contact links. Blue dusk colours with a looping road clip. Also called a portfolio, biography or about me page.">
+<meta name="description" content="Danial Nabil, final-year Electrical-Mechatronics Engineering student at UTM, Johor Bahru. My story, my projects and how to reach me.">
+<meta property="og:title" content="Danial Nabil"><meta property="og:description" content="Mechatronics student at UTM. My story and the things I've built."><meta property="og:image" content="https://muhammaddanialnabil.github.io/img/ride.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1c28);--ink:light-dark(#14222e,#eaf1f6);--soft:light-dark(#4a5b69,#a9bac7);--sky:#1f5f8f;--deep:#123c5c;--lamp:#ffe58a;--road:light-dark(#3a444d,#26323c);--line:light-dark(#d3dde4,#2c4153);--link:light-dark(#1a5a8a,#8fcbf2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2{font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(30px,3.8vw,42px)}h3{font-size:22px;line-height:1.25;font-weight:800}
+p{max-width:64ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:auto;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+
+header{background:var(--sky);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:min(100svh,820px)}
+header a{color:#fff}
+.in{display:flex;flex-direction:column;gap:36px;padding:28px max(5vw,16px) 48px;padding-left:max(5vw,16px,calc((100vw - 1240px)/2 + 62px))}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.me{margin-block:auto;display:grid;gap:22px}
+.me img{width:104px;height:104px;border-radius:50%;border:4px solid #fff}
+.me p{font-size:19px;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border-radius:6px;border:2px solid #fff;font-weight:600;text-decoration:none}
+.go a:first-child{background:var(--lamp);border-color:var(--lamp);color:#14222e}
+.ride{position:relative;overflow:hidden;background:var(--deep)}
+.ride video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px clamp(32px,6vw,88px)}
+.story>div{align-self:start;position:sticky;top:40px;display:grid;gap:18px}
+.stops{list-style:none;padding:0;position:relative}
+.stops::before{content:"";position:absolute;inset:0 auto 0 0;width:44px;border-radius:6px;background:repeating-linear-gradient(#fff 0 26px,transparent 26px 56px) 50% 14px/5px 100% no-repeat,var(--road)}
+.stops li{position:relative;padding:0 0 44px 76px}
+.stops li:last-child{padding-bottom:20px}
+.stops li::before{content:"";position:absolute;left:12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 5px var(--road)}
+.stops b{display:block;color:var(--soft);font-weight:600;font-size:16px}
+.stops p{margin-top:6px}
+
+.work{background:var(--deep);color:#fff}
+.work a{color:var(--lamp)}.work p{color:#d6e4ee}
+.fyp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(28px,4vw,56px);align-items:center;margin-top:40px}
+.fyp>div{display:grid;gap:16px}
+.fyp img{border-radius:6px;width:100%;height:auto}
+.bars{display:grid;gap:10px;margin-top:4px}
+.bars div{display:grid;gap:4px;font-size:15px}
+.bars i{display:block;height:14px;background:#7fa3bd;border-radius:3px}.bars div:last-child i{background:var(--lamp)}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px}.links a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(24px,4vw,48px);margin-top:72px}
+.builds article{display:grid;gap:10px;align-content:start}
+.pic{height:300px;border-radius:6px;background:#fff;overflow:hidden;margin-bottom:8px}
+.pic img{width:100%;height:100%;object-fit:contain}.pic .full{object-fit:cover}
+.builds small{color:#a9c5d8;font-size:15px}
+.wide{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px clamp(28px,4vw,56px)!important;align-items:center;border-block:2px solid #2f6187;padding-block:40px}
+.wide>div{display:grid;gap:10px}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flow li{background:var(--sky);border-radius:6px;padding:16px;font-size:15px;line-height:1.4}.flow b{display:block;font-size:18px;margin-bottom:4px}
+.flow li:last-child{background:var(--lamp);color:#14222e}
+
+.more{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:64px}.more p{font-size:19px}
+.work .more a{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border-radius:6px;background:var(--lamp);color:#14222e;font-weight:600;text-decoration:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,88px)}
+.two h2{margin-bottom:24px}
+dl{margin:0}dt{font-weight:800;margin-top:18px}dd{margin:2px 0 0;color:var(--soft)}dl dt:first-child{margin-top:0}
+.two p+p{margin-top:16px}
+footer{background:var(--sky);color:#fff}footer a{color:#fff}
+footer .wrap{display:grid;gap:20px}
+footer .mail{font-size:clamp(20px,3.4vw,34px);font-weight:800;overflow-wrap:anywhere}
+footer p{font-size:19px}
+
+@media(max-width:820px){
+header{grid-template-columns:1fr;min-height:0}.ride{height:62vw;min-height:280px;order:-1}.ride video{object-position:50% 40%}
+.in{gap:24px;padding-block:16px 40px;padding-left:max(5vw,16px)}
+.story,.fyp,.wide,.two{grid-template-columns:minmax(0,1fr)}.story>div{position:static}
+}
+@media(max-width:600px){.builds{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.stops li{padding-left:64px}.pic{height:260px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header>
+<div class="in">
+<nav aria-label="Page sections"><a href="#story">My story</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="portfolio/index.html">Full portfolio</a></nav>
+<div class="me">
+<img src="img/danial.jpg" alt="Portrait of Danial Nabil" width="104" height="104">
+<h1>I study mechatronics, and I deliver food to help pay for it.</h1>
+<p>I'm Muhammad Danial Nabil, a final-year Electrical–Mechatronics Engineering student at Universiti Teknologi Malaysia in Johor Bahru. I build robots, circuit boards and software that warns you before a machine breaks down.</p>
+<div class="go"><a href="#contact">Get in touch</a><a href="#work">See my projects</a></div>
+</div>
+</div>
+<div class="ride"><video id="ride" src="img/ride.mp4" poster="img/ride.jpg" muted loop playsinline preload="metadata" aria-label="View from my motorbike on a Johor road at dusk"></video></div>
+</header>
+
+<main>
+<section id="story" class="wrap story">
+<div><h2>My story so far</h2>
+<p>From school in Putrajaya to a foundation year in Kedah, then engineering in Johor. These are the stops that mattered.</p></div>
+<ol class="stops">
+<li><b>2017 to 2021, Putrajaya</b><h3>Science at Sekolah Sultan Alam Shah</h3><p>I took pure science and mathematics for SPM.</p></li>
+<li><b>2022 to 2023, Kedah</b><h3>Foundation at Kolej MARA Kuala Nerang</h3><p>I finished my engineering foundation with a 4.00 CGPA. I was also treasurer of the student council, and I won the college chess championship.</p></li>
+<li><b>October 2023, Johor Bahru</b><h3>Started my degree at UTM</h3><p>Bachelor of Engineering (Electrical – Mechatronics) with Honours.</p></li>
+<li><b>February 2024</b><h3>Led 40 volunteers to save food</h3><p>As director of the MySaveFood Programme at UTM, I worked with outside NGOs to hand out about 200 kg of surplus food in one day.</p></li>
+<li><b>April 2025</b><h3>Taught school students to build robots</h3><p>I was a facilitator for Robotics For All, the faculty's outreach programme. We helped secondary school students in Johor Bahru assemble and program their own robots.</p></li>
+<li><b>January 2026</b><h3>Started riding for GrabFood</h3><p>I fit delivery shifts around full-time study. The rule is simple: get there on time, and get there safely.</p></li>
+<li><b>March 2026</b><h3>Began coaching swimming</h3><p>I coach part-time at Kelab Aquatic Khalifah Muda, working on technique and stamina at each swimmer's own level.</p></li>
+<li><b>July to October 2026</b><h3>12 weeks in a live data centre</h3><p>As an operations support intern at YTL Data Centre, I monitored the building management system, helped with chiller plant reports and learned which alarms can't wait.</p></li>
+<li><b>Now</b><h3>Finishing my final year project</h3><p>I'm teaching a model to spot a failing machine early. I'm available for full-time work from July 2027.</p></li>
+</ol>
+</section>
+
+<section id="work" class="work"><div class="wrap">
+<h2>Things I've built</h2>
+<div class="fyp">
+<div>
+<h3>An app that warns you before a machine fails</h3>
+<p>My final year project. Failures are rare, only 339 in 10,000 records, so a model can look 96.6% accurate and still catch none of them. I tuned a Random Forest to find those rare cases and put it in a live monitoring app.</p>
+<div class="bars" role="img" aria-label="F1 score on failures, mean of 20 test splits: standard Random Forest 0.708, my tuned version 0.883">
+<div>Standard Random Forest: F1 score 0.708<i style="width:70.8%"></i></div>
+<div>My tuned version: F1 score 0.883<i style="width:88.3%"></i></div></div>
+<p>On real data from a metro train's air compressor, a tuned model also detected all four reported air leaks. Four is a small test, so I treat it as a good sign, not proof.</p>
+<div class="links"><a href="https://fyp-machine-failure-prediction.streamlit.app">Open the live app</a><a href="https://github.com/muhammaddanialnabil/fyp-machine-failure-prediction">Read the code</a></div>
+</div>
+<img src="img/fyp.jpg" alt="Live monitor in the app: failure probability for each record, with normal, warning and critical alerts" width="1370" height="754" loading="lazy">
+</div>
+
+<div class="builds">
+<article class="wide"><div><h3>Scoville X, a chili harvesting robot</h3><p>It spots ripe chilies with a camera, and a person drives it and makes the cut. One harvest takes about 51 seconds. The motors stop as soon as you let go of the button.</p><small>Team of 4, 2026</small></div>
+<ol class="flow"><li><b>See</b>YOLO on a Jetson Nano, about 15 frames a second</li><li><b>Decide</b>An operator watches live video on a web page</li><li><b>Cut</b>An ESP32 moves the wheels, 4-axis arm and pruner</li></ol></article>
+<article><div class="pic"><img src="img/drum.jpg" alt="3D model of a rotary drum sorter with four yellow screens" loading="lazy"></div><h3>Rotary drum sorter</h3><p>A machine design that grades onions, potatoes and oranges into four sizes, at 1 to 2 tonnes an hour. We checked the drum and frame for stress and fatigue.</p><small>Team of 5, SolidWorks, 2025 to 2026</small></article>
+<article><div class="pic"><img class="full" src="img/pcb.jpg" alt="Front and back of the printed black robot controller board, before parts are soldered on" loading="lazy"></div><h3>Robot controller board</h3><p>A 90 × 90 mm two-layer board to run a small robot car, now printed and ready to solder. I led the PCB design and drew every symbol and footprint from the datasheets.</p><small>PCB lead, Altium Designer, 2026</small></article>
+<article><div class="pic"><img class="full" src="img/linebot.jpg" alt="3D model of a two-wheeled line following robot" loading="lazy"></div><h3>Line following robot</h3><p>It carries parts between three stations, counts its laps and clears obstacles out of its own way. I programmed it in register-level C.</p><small>Pair project, STM32, 2025 to 2026</small></article>
+<article><div class="pic"><img class="full" src="img/rover.jpg" alt="Pink cardboard rover with a smiley face and a display on top" loading="lazy" style="object-position:50% 88%"></div><h3>The RM67.52 rover</h3><p>A cardboard rover that finds marked hazard zones on a farm grid. Its sensors spotted 92% of markers. The motors sometimes cut out, which taught me plenty about reliability.</p><small>Team of 4, STM32, 2024 to 2025</small></article>
+</div>
+<div class="more"><p>There are more projects, with drawings, stress plots and wiring, in my portfolio.</p><a href="portfolio/index.html">Open my full portfolio</a></div>
+</div></section>
+
+<section id="skills" class="wrap two">
+<div><h2>What I work with</h2><dl>
+<dt>Software and data</dt><dd>Python, pandas, scikit-learn, Streamlit, MATLAB, Git</dd>
+<dt>Embedded systems</dt><dd>C, C++, STM32, ESP32, ATmega328P, Jetson Nano, Altium Designer</dd>
+<dt>Mechanical design</dt><dd>SolidWorks parts, assemblies and stress simulation, 3D printing</dd>
+<dt>Controls and facilities</dt><dd>Sensors, motor and servo control, building management systems, chiller plant monitoring</dd></dl></div>
+<div><h2>Away from the desk</h2>
+<p>Badminton and swimming are how I reset. I've been runner-up in three badminton championships, in Skudai and at UTM.</p>
+<p>I speak Malay and English, and I can hold a conversation in Korean and Arabic.</p></div>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>Let's talk</h2>
+<p>I'm looking for a graduate role in automation, controls or critical facilities, in Johor, from July 2027. Email me and I'll send my CV.</p>
+<a class="mail" href="mailto:nabilzahid13@gmail.com">nabilzahid13@gmail.com</a>
+<div class="links"><a href="portfolio/index.html">Portfolio</a><a href="https://www.linkedin.com/in/muhammaddanialnabil-bin-zahid-4b3889155/">LinkedIn</a><a href="https://github.com/muhammaddanialnabil">GitHub</a></div>
+<h3>Find me on social media</h3>
+<div class="links"><a href="https://www.instagram.com/danial__nabil/">Instagram</a><a href="https://www.tiktok.com/@danial_nabil">TikTok</a><a href="https://www.youtube.com/@DANIAL_NABIL">YouTube</a><a href="https://www.threads.com/@danial__nabil">Threads</a><a href="https://www.facebook.com/muhammaddanial.nabil">Facebook</a></div>
+</div></footer>
+<script>{
+const v=document.getElementById('ride');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});
+}</script>
+</body></html>
